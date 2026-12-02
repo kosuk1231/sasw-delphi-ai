@@ -217,7 +217,7 @@ body.away #app{filter:blur(16px)}
 /* ═══════════════════ 설정 ═══════════════════ */
 const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbwM3gVQCeFkFhSHtdRrUsVtijguG5t-MhtbCevCg6OA63j_oRGjJA-LCuwrMZa6tmE/exec',            // ← Apps Script 웹 앱 주소(https://script.google.com/macros/s/…/exec)
-  BLUR_WHEN_AWAY: true,   // 다른 창·탭으로 옮기면 화면 가림(캡처 도구 대응). 가이드 창과 나란히 보기 불편하면 false
+  BLUR_WHEN_AWAY: true,   // 다른 창·탭으로 옮기면 화면 가림(캡처 도구 대응)
   IDLE_MINUTES: 30,       // 움직임이 없으면 자동으로 닫는 시간(분)
   ORG: '서울특별시사회복지사협회',
   TITLE: '사회복지사 인공지능(AI) 실천윤리 가이드(v.01)',
@@ -226,7 +226,7 @@ const CONFIG = {
   CONTACT: '고석우 과장 010-9062-8804'
 };
 const DEMO = !!window.__DEMO__;
-const VERSION = '2026-12-02-v3';   // Code.gs의 SURVEY.meta.version과 같아야 합니다
+const VERSION = '2026-12-02-v4';   // Code.gs의 SURVEY.meta.version과 같아야 합니다
 
 /* ═══════════════════ 상태 ═══════════════════ */
 const S = { code:'', survey:null, A:null, status:'', submittedAt:'', page:'guide', open:new Set(),
