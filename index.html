@@ -93,6 +93,8 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 table.t td,table.t th{border:1px solid var(--line);padding:9px 10px;text-align:center;vertical-align:middle}
 table.t th{background:#f7f8fb;font-weight:700}
 table.t.left td:last-child{text-align:left}
+table.t.even{table-layout:fixed}
+table.t.even th,table.t.even td{width:20%;word-break:keep-all}
 
 .grp{display:flex;align-items:center;gap:10px;margin:30px 2px 12px;font-size:15px;font-weight:800;color:var(--brand)}
 .grp::after{content:"";flex:1;height:1px;background:var(--brand-line)}
@@ -287,7 +289,7 @@ function renderLogin(msg, prefill){
         <li>응답은 연구진만 볼 수 있는 곳에 저장됩니다. ${CONFIG.IDLE_MINUTES}분 동안 움직임이 없으면 화면이 자동으로 닫힙니다(입력한 내용은 저장되어 있습니다).</li>
       </ul>
     </div>
-    <div class="lfoot">${esc(CONFIG.ORG)} · 문의 ${esc(CONFIG.CONTACT)}<br><span style="font-size:11.5px">화면 버전 ${VERSION}</span></div>
+    <div class="lfoot">${esc(CONFIG.ORG)} · 문의 ${esc(CONFIG.CONTACT)}<br><span style="font-size:11.5px">화면 버전 ${VERSION}.1</span></div>
   </div></div>`;
   const inp=$('#code');
   inp.addEventListener('input',()=>{
@@ -424,7 +426,7 @@ function pageGuide(){
   </div>
   <div class="card"><h3>응답 방법</h3><ol class="methods">${m.methods.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
   <div class="card"><h3>평정 척도</h3>
-    <table class="t"><tr>${m.scale.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr>${m.scale.map(x=>`<td>${esc(x)}</td>`).join('')}</tr></table>
+    <table class="t even"><tr>${m.scale.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr>${m.scale.map(x=>`<td>${esc(x)}</td>`).join('')}</tr></table>
   </div>
   <div class="card"><h3>‘수준’ 표시의 뜻</h3><p style="margin:0 0 12px;color:var(--sub)">${esc(m.levelNote)}</p>
     <table class="t left">${m.levels.map(l=>`<tr><td style="width:96px"><span class="lv lv-${esc(l[0])}">${esc(l[0])}</span></td><td>${esc(l[1])}</td></tr>`).join('')}</table>
